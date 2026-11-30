@@ -167,9 +167,8 @@ installPackages() {
               hyprpwcenter \
               xdg-desktop-portal-hyprland"
     libraries="libgccjit lua-luv libotf tree-sitter"
-    mangowm="mangowm xdg-desktop-portal-wlr"
+    mangowm="mangowm pavucontrol xdg-desktop-portal-wlr"
     networking="networkmanager network-manager-applet"
-    niri="niri pavucontrol xdg-desktop-portal-gtk"
     security="lxsession \
               ufw"
     terminal="bash-completion foot starship tealdeer"
@@ -209,13 +208,12 @@ installPackages() {
          $fonts            \
          $greeter          \
          $libraries        \
+         $mangowm          \
          $networking       \
          $security         \
          $terminal         \
          $theme            \
          $utilities"
-
-    window_manager="$mangowm"
 
     # Install requirements for bootstrap
     info Installing git and base-devel.
@@ -224,7 +222,6 @@ installPackages() {
     # Install packages
     info "Installing packages."
     sudo pacman --needed -Syu $to_install
-    sudo pacman --needed -Syu $window_manager
 
     if [[ "$?" -ne 0 ]]; then
         exit
@@ -234,7 +231,6 @@ installPackages() {
 setupUfw() {
     sudo ufw default deny
     sudo ufw allow from 192.168.0.0/24
-    sudo ufw allow Deluge
 
     sudo ufw enable
 }
@@ -247,13 +243,13 @@ rebuildKernel() {
 # Install pacman if missing.
 which pacman > /dev/null || installParu
 
-run "Install packages? "      installPackages
-run "Setup theme? "           setupTheme
-run "Setup displaymanager? "  setupDisplayManager
-run "Replace WPA with IWD? "  setupIwd
-run "Setup environment? "     setupEnvironment
-run "Setup services? "        setupServices
-run "Setup UFW? "             setupUfw
-run "Rebuild kernel images ?" rebuildKernel
+run "Install packages?"      installPackages
+run "Setup theme?"           setupTheme
+run "Setup displaymanager?"  setupDisplayManager
+run "Replace WPA with IWD?"  setupIwd
+run "Setup environment?"     setupEnvironment
+run "Setup services?"        setupServices
+run "Setup UFW?"             setupUfw
+run "Rebuild kernel images?" rebuildKernel
 
 echo "Reboot recomnended to start all services."

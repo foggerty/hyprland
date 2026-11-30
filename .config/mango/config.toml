@@ -199,7 +199,7 @@ border_px = 2
 "SUPER+W" = "killclient,"
 
 # editor
-"SUPER+E" = "spawn,emacsclient -c"
+"SUPER+E" = "spawn,emacsclient -c -e '(consult-buffer)'"
 
 # applications
 "SUPER+H" = "spawn,thunar"

@@ -9,7 +9,7 @@ info() {
 
 run() {
     while true; do
-        read -p "$1" yn
+        read -p "$1 " yn
         case $yn in
             [Yy] )
                 $2; break;;
